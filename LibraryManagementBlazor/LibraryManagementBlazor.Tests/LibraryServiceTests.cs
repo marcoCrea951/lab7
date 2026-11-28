@@ -1,21 +1,21 @@
 using LibraryManagementBlazor.Models;
 using LibraryManagementBlazor.Services;
-using NUnit.Framework;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace LibraryManagementBlazor.Tests;
 
-[TestFixture]
-[NonParallelizable]
+[TestClass]
+[DoNotParallelize]
 public class LibraryServiceTests
 {
     private string oldFolder = "";
     private string testFolder = "";
     private LibraryService library = null!;
 
-    [SetUp]
+    [TestInitialize]
     public void SetUp()
     {
-        // arrange, use a separate folder so the real CSV files are not changed.
+        // Arrange: use a separate folder so the real CSV files are not changed.
         oldFolder = Environment.CurrentDirectory;
         testFolder = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
         Directory.CreateDirectory(testFolder);
@@ -24,7 +24,7 @@ public class LibraryServiceTests
         library = new LibraryService();
     }
 
-    [TearDown]
+    [TestCleanup]
     public void TearDown()
     {
         Environment.CurrentDirectory = oldFolder;
@@ -35,49 +35,49 @@ public class LibraryServiceTests
         }
     }
 
-    [Test]
+    [TestMethod]
     public void ReadBooks_GetsBooksFromFile()
     {
-        // arrange
+        // Arrange
         File.WriteAllText("Data/Books.csv",
             "Id,Title,Author\n1,Dune,Frank Herbert\n2,The Hobbit,J.R.R. Tolkien");
 
-        // act
+        // Act
         library.ReadBooks();
 
         // Assert
-        Assert.That(library.Books.Count, Is.EqualTo(2));
-        Assert.That(library.Books[0].Title, Is.EqualTo("Dune"));
+        Assert.AreEqual(2, library.Books.Count);
+        Assert.AreEqual("Dune", library.Books[0].Title);
     }
 
-    [Test]
+    [TestMethod]
     public void ReadBooks_SkipsRowsWithBadIds()
     {
         // Arrange
         File.WriteAllText("Data/Books.csv",
             "Id,Title,Author\nabc,Wrong Book,Some Author\n3,Good Book,Someone");
 
-        
+        // Act
         library.ReadBooks();
 
-        
-        Assert.That(library.Books.Count, Is.EqualTo(1));
-        Assert.That(library.Books[0].Id, Is.EqualTo(3));
+        // Assert
+        Assert.AreEqual(1, library.Books.Count);
+        Assert.AreEqual(3, library.Books[0].Id);
     }
 
-    [Test]
+    [TestMethod]
     public void ReadUsers_WhenFileIsMissing_LeavesListEmpty()
     {
-        // arrange: no Users.csv file was created
+        // Arrange: no Users.csv file was created
 
         // Act
         library.ReadUsers();
 
         // Assert
-        Assert.That(library.Users, Is.Empty);
+        Assert.AreEqual(0, library.Users.Count);
     }
 
-    [Test]
+    [TestMethod]
     public void AddBook_GivesBookANewId()
     {
         // Arrange
@@ -88,11 +88,11 @@ public class LibraryServiceTests
         library.AddBook(book);
 
         // Assert
-        Assert.That(book.Id, Is.EqualTo(2));
-        Assert.That(library.Books.Count, Is.EqualTo(2));
+        Assert.AreEqual(2, book.Id);
+        Assert.AreEqual(2, library.Books.Count);
     }
 
-    [Test]
+    [TestMethod]
     public void AddBook_UsesOneWhenThereAreNoBooks()
     {
         // Arrange
@@ -102,10 +102,10 @@ public class LibraryServiceTests
         library.AddBook(book);
 
         // Assert
-        Assert.That(book.Id, Is.EqualTo(1));
+        Assert.AreEqual(1, book.Id);
     }
 
-    [Test]
+    [TestMethod]
     public void EditBook_ChangesTheBookInformation()
     {
         // Arrange
@@ -116,26 +116,26 @@ public class LibraryServiceTests
         library.EditBook(changedBook);
 
         // Assert
-        Assert.That(library.Books[0].Title, Is.EqualTo("New Title"));
-        Assert.That(library.Books[0].Author, Is.EqualTo("New Author"));
+        Assert.AreEqual("New Title", library.Books[0].Title);
+        Assert.AreEqual("New Author", library.Books[0].Author);
     }
 
-    [Test]
+    [TestMethod]
     public void EditBook_DoesNothingIfBookIsNotFound()
     {
         // Arrange
         library.AddBook(new Book { Id = 1, Title = "Dune", Author = "Frank Herbert" });
         Book changedBook = new Book { Id = 5, Title = "New Title", Author = "New Author" };
 
-        // act
+        // Act
         library.EditBook(changedBook);
 
-        // assert
-        Assert.That(library.Books.Count, Is.EqualTo(1));
-        Assert.That(library.Books[0].Title, Is.EqualTo("Dune"));
+        // Assert
+        Assert.AreEqual(1, library.Books.Count);
+        Assert.AreEqual("Dune", library.Books[0].Title);
     }
 
-    [Test]
+    [TestMethod]
     public void DeleteBook_RemovesBookFromList()
     {
         // Arrange
@@ -145,10 +145,10 @@ public class LibraryServiceTests
         library.DeleteBook(1);
 
         // Assert
-        Assert.That(library.Books, Is.Empty);
+        Assert.AreEqual(0, library.Books.Count);
     }
 
-    [Test]
+    [TestMethod]
     public void AddUser_AddsUserAndAssignsId()
     {
         // Arrange
@@ -158,11 +158,11 @@ public class LibraryServiceTests
         library.AddUser(user);
 
         // Assert
-        Assert.That(user.Id, Is.EqualTo(1));
-        Assert.That(library.Users.Count, Is.EqualTo(1));
+        Assert.AreEqual(1, user.Id);
+        Assert.AreEqual(1, library.Users.Count);
     }
 
-    [Test]
+    [TestMethod]
     public void EditUser_ChangesUserName()
     {
         // Arrange
@@ -173,10 +173,10 @@ public class LibraryServiceTests
         library.EditUser(changedUser);
 
         // Assert
-        Assert.That(library.Users[0].Name, Is.EqualTo("Jordan"));
+        Assert.AreEqual("Jordan", library.Users[0].Name);
     }
 
-    [Test]
+    [TestMethod]
     public void DeleteUser_RemovesUser()
     {
         // Arrange
@@ -186,10 +186,10 @@ public class LibraryServiceTests
         library.DeleteUser(1);
 
         // Assert
-        Assert.That(library.Users, Is.Empty);
+        Assert.AreEqual(0, library.Users.Count);
     }
 
-    [Test]
+    [TestMethod]
     public void BorrowBook_WorksWhenBookAndUserExist()
     {
         // Arrange
@@ -200,11 +200,11 @@ public class LibraryServiceTests
         bool borrowed = library.BorrowBook(10, 1);
 
         // Assert
-        Assert.That(borrowed, Is.True);
-        Assert.That(library.BorrowedBooks[1], Is.EqualTo(10));
+        Assert.IsTrue(borrowed);
+        Assert.AreEqual(10, library.BorrowedBooks[1]);
     }
 
-    [Test]
+    [TestMethod]
     public void BorrowBook_FailsIfBookDoesNotExist()
     {
         // Arrange
@@ -214,10 +214,10 @@ public class LibraryServiceTests
         bool borrowed = library.BorrowBook(10, 99);
 
         // Assert
-        Assert.That(borrowed, Is.False);
+        Assert.IsFalse(borrowed);
     }
 
-    [Test]
+    [TestMethod]
     public void BorrowBook_FailsIfBookIsAlreadyBorrowed()
     {
         // Arrange
@@ -230,11 +230,11 @@ public class LibraryServiceTests
         bool borrowedAgain = library.BorrowBook(20, 1);
 
         // Assert
-        Assert.That(borrowedAgain, Is.False);
-        Assert.That(library.BorrowedBooks[1], Is.EqualTo(10));
+        Assert.IsFalse(borrowedAgain);
+        Assert.AreEqual(10, library.BorrowedBooks[1]);
     }
 
-    [Test]
+    [TestMethod]
     public void ReturnBook_RemovesBorrowedBook()
     {
         // Arrange
@@ -244,6 +244,6 @@ public class LibraryServiceTests
         library.ReturnBook(1);
 
         // Assert
-        Assert.That(library.BorrowedBooks.ContainsKey(1), Is.False);
+        Assert.IsFalse(library.BorrowedBooks.ContainsKey(1));
     }
 }
