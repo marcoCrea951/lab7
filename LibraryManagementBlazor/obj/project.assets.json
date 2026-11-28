@@ -50,11 +50,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab6/LibraryManagementBlazor/LibraryManagementBlazor.csproj",
+      "projectUniqueName": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab7/LibraryManagementBlazor/LibraryManagementBlazor.csproj",
       "projectName": "LibraryManagementBlazor",
-      "projectPath": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab6/LibraryManagementBlazor/LibraryManagementBlazor.csproj",
+      "projectPath": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab7/LibraryManagementBlazor/LibraryManagementBlazor.csproj",
       "packagesPath": "/Users/marcolinocrea/.nuget/packages/",
-      "outputPath": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab6/LibraryManagementBlazor/obj/",
+      "outputPath": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab7/LibraryManagementBlazor/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/marcolinocrea/.nuget/NuGet/NuGet.Config"

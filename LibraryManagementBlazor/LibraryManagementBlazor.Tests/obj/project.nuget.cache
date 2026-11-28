@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "dgSpecHash": "fAiwUeBEHSQ=",
+  "success": true,
+  "projectFilePath": "/Users/marcolinocrea/Desktop/ALL/Server Side/lab7/LibraryManagementBlazor/LibraryManagementBlazor.Tests/LibraryManagementBlazor.Tests.csproj",
+  "expectedPackageFiles": [
+    "/Users/marcolinocrea/.nuget/packages/microsoft.applicationinsights/2.23.0/microsoft.applicationinsights.2.23.0.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.codecoverage/18.10.2/microsoft.codecoverage.18.10.2.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.diasymreader/2.2.10/microsoft.diasymreader.2.2.10.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.extensions.dependencymodel/10.0.10/microsoft.extensions.dependencymodel.10.0.10.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.net.test.sdk/18.10.2/microsoft.net.test.sdk.18.10.2.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testing.extensions.codecoverage/18.12.0/microsoft.testing.extensions.codecoverage.18.12.0.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testing.extensions.telemetry/2.5.3/microsoft.testing.extensions.telemetry.2.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testing.extensions.trxreport/2.5.3/microsoft.testing.extensions.trxreport.2.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testing.extensions.trxreport.abstractions/2.5.3/microsoft.testing.extensions.trxreport.abstractions.2.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testing.platform/2.5.3/microsoft.testing.platform.2.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testing.platform.msbuild/2.5.3/microsoft.testing.platform.msbuild.2.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testplatform.objectmodel/18.10.2/microsoft.testplatform.objectmodel.18.10.2.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/microsoft.testplatform.testhost/18.10.2/microsoft.testplatform.testhost.18.10.2.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/mono.cecil/0.11.6/mono.cecil.0.11.6.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/mstest/4.5.3/mstest.4.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/mstest.analyzers/4.5.3/mstest.analyzers.4.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/mstest.testadapter/4.5.3/mstest.testadapter.4.5.3.nupkg.sha512",
+    "/Users/marcolinocrea/.nuget/packages/mstest.testframework/4.5.3/mstest.testframework.4.5.3.nupkg.sha512"
+  ],
+  "logs": []
+}
